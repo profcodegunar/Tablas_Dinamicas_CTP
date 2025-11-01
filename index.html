@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas Dinámicas y Dashboards en Excel - CTP 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ctp-green': '#22c55e',
+                        'ctp-dark-green': '#16a34a',
+                        'ctp-black': '#1a1a1a',
+                        'ctp-gray': '#2a2a2a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .section-hidden { display: none; }
+        .step-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left: 4px solid #22c55e;
+        }
+        .dark .step-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .excel-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+        }
+        .excel-table th, .excel-table td {
+            border: 1px solid #d1d5db;
+            padding: 6px 10px;
+            text-align: center;
+        }
+        .excel-table th {
+            background-color: #22c55e;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        .dark .excel-table th, .dark .excel-table td {
+            border-color: #374151;
+        }
+        .dark .excel-table td {
+            background-color: #1f2937;
+        }
+        .pivot-field {
+            background-color: #e5f3ff;
+            border: 1px dashed #3b82f6;
+            padding: 8px;
+            margin: 4px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+        .dark .pivot-field {
+            background-color: #1e3a8a;
+            border-color: #60a5fa;
+        }
+        .dashboard-metric {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .chart-example {
+            border: 2px dashed #22c55e;
+            background-color: #f8fafc;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .dark .chart-example {
+            background-color: #1e293b;
+            border-color: #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-ctp-green shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/073132be9dd19fd587e82d7890d7b1eabf1e61f930e84d8b2292a744b15bed09?w=408&h=104" alt="CTP Logo" class="h-12">
+                    <h1 class="text-xl sm:text-2xl font-bold text-white">Tablas Dinámicas y Dashboards en Excel</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-ctp-black shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-1 sm:space-x-4 py-3">
+                <button onclick="showSection('inicio')" class="nav-btn px-3 py-2 text-xs sm:text-sm text-white hover:bg-ctp-green rounded transition-colors">Inicio</button>
+                <button onclick="showSection('tablas-dinamicas')" class="nav-btn px-3 py-2 text-xs sm:text-sm text-white hover:bg-ctp-green rounded transition-colors">Tablas Dinámicas</button>
+                <button onclick="showSection('graficos')" class="nav-btn px-3 py-2 text-xs sm:text-sm text-white hover:bg-ctp-green rounded transition-colors">Gráficos</button>
+                <button onclick="showSection('dashboard')" class="nav-btn px-3 py-2 text-xs sm:text-sm text-white hover:bg-ctp-green rounded transition-colors">Dashboard</button>
+                <button onclick="showSection('casos-avanzados')" class="nav-btn px-3 py-2 text-xs sm:text-sm text-white hover:bg-ctp-green rounded transition-colors">Casos Avanzados</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Inicio Section -->
+        <section id="inicio" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Domina las Tablas Dinámicas y Dashboards</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">¿Qué aprenderás?</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-ctp-green rounded-full mt-2"></div>
+                                <div>
+                                    <h4 class="font-semibold">Tablas Dinámicas Avanzadas</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Creación, configuración y personalización completa</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-ctp-green rounded-full mt-2"></div>
+                                <div>
+                                    <h4 class="font-semibold">Gráficos Dinámicos</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Visualizaciones interactivas y automáticas</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-ctp-green rounded-full mt-2"></div>
+                                <div>
+                                    <h4 class="font-semibold">Dashboards Profesionales</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Paneles de control ejecutivos y operativos</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-ctp-green rounded-full mt-2"></div>
+                                <div>
+                                    <h4 class="font-semibold">Análisis de Datos</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Técnicas avanzadas de interpretación</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Datos de Ejemplo</h3>
+                        <p class="mb-4 text-gray-700 dark:text-gray-300">
+                            Trabajaremos con datos reales de una empresa de ventas para crear análisis profesionales.
+                        </p>
+                        
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-ctp-green mb-2">Base de Datos:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• 500+ registros de ventas</li>
+                                <li>• 5 regiones geográficas</li>
+                                <li>• 12 meses de datos</li>
+                                <li>• 4 categorías de productos</li>
+                                <li>• 15 vendedores</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4 p-4 bg-ctp-green bg-opacity-10 rounded-lg">
+                            <p class="text-ctp-dark-green font-semibold text-sm">
+                                Requisito: Excel 2016 o superior para todas las funcionalidades
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tablas Dinámicas Section -->
+        <section id="tablas-dinamicas" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Tablas Dinámicas Avanzadas</h2>
+                
+                <!-- Datos Base -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Datos Base para Ejemplos</h3>
+                    <p class="mb-4">Comenzaremos con esta base de datos de ventas:</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="excel-table">
+                            <thead>
+                                <tr>
+                                    <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th>
+                                </tr>
+                                <tr>
+                                    <th>Fecha</th><th>Vendedor</th><th>Región</th><th>Producto</th><th>Categoría</th><th>Cantidad</th><th>Precio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>01/01/2024</td><td>Ana García</td><td>Norte</td><td>Laptop HP</td><td>Electrónicos</td><td>2</td><td>1200</td></tr>
+                                <tr><td>01/01/2024</td><td>Carlos López</td><td>Sur</td><td>Mouse Logitech</td><td>Accesorios</td><td>5</td><td>25</td></tr>
+                                <tr><td>02/01/2024</td><td>María Pérez</td><td>Centro</td><td>Tablet Samsung</td><td>Electrónicos</td><td>1</td><td>450</td></tr>
+                                <tr><td>02/01/2024</td><td>Juan Ruiz</td><td>Este</td><td>Teclado Mecánico</td><td>Accesorios</td><td>3</td><td>80</td></tr>
+                                <tr><td>03/01/2024</td><td>Elena Morales</td><td>Oeste</td><td>Monitor LG</td><td>Electrónicos</td><td>1</td><td>300</td></tr>
+                                <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Creación Paso a Paso -->
+                <div class="space-y-8">
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Paso 1: Crear la Tabla Dinámica Básica</h3>
+                        
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Procedimiento:</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-sm">
+                                    <li>Selecciona toda la base de datos (A1:G500)</li>
+                                    <li>Ve a la pestaña <strong>"Insertar"</strong></li>
+                                    <li>Haz clic en <strong>"Tabla dinámica"</strong></li>
+                                    <li>Selecciona <strong>"Nueva hoja de cálculo"</strong></li>
+                                    <li>Haz clic en <strong>"Aceptar"</strong></li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-2">Panel de Campos:</h4>
+                                <div class="space-y-2">
+                                    <div class="pivot-field">📊 Fecha</div>
+                                    <div class="pivot-field">👤 Vendedor</div>
+                                    <div class="pivot-field">🌍 Región</div>
+                                    <div class="pivot-field">📦 Producto</div>
+                                    <div class="pivot-field">📂 Categoría</div>
+                                    <div class="pivot-field">📈 Cantidad</div>
+                                    <div class="pivot-field">💰 Precio</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Paso 2: Configurar Campos</h3>
+                        
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Ejemplo: Ventas por Región y Categoría</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <p class="font-semibold mb-2">Arrastrar campos a:</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><strong>Filas:</strong> Región</li>
+                                            <li><strong>Columnas:</strong> Categoría</li>
+                                            <li><strong>Valores:</strong> Suma de Precio</li>
+                                            <li><strong>Filtros:</strong> Fecha (opcional)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Resultado Esperado:</h4>
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Región</th>
+                                            <th>Accesorios</th>
+                                            <th>Electrónicos</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Norte</td><td>15,500</td><td>45,200</td><td>60,700</td></tr>
+                                        <tr><td>Sur</td><td>12,300</td><td>38,900</td><td>51,200</td></tr>
+                                        <tr><td>Centro</td><td>18,700</td><td>52,100</td><td>70,800</td></tr>
+                                        <tr><td>Este</td><td>14,200</td><td>41,300</td><td>55,500</td></tr>
+                                        <tr><td>Oeste</td><td>16,800</td><td>47,600</td><td>64,400</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Paso 3: Funciones Avanzadas</h3>
+                        
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Campos Calculados</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-sm">
+                                    <li>Haz clic en la tabla dinámica</li>
+                                    <li>Ve a <strong>"Analizar" > "Campos, elementos y conjuntos"</strong></li>
+                                    <li>Selecciona <strong>"Campo calculado"</strong></li>
+                                    <li>Nombre: "Venta Total"</li>
+                                    <li>Fórmula: =Cantidad*Precio</li>
+                                    <li>Haz clic en <strong>"Agregar"</strong></li>
+                                </ol>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Segmentadores</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-sm">
+                                    <li>Selecciona la tabla dinámica</li>
+                                    <li>Ve a <strong>"Analizar" > "Insertar segmentador"</strong></li>
+                                    <li>Selecciona campos: Región, Vendedor, Categoría</li>
+                                    <li>Haz clic en <strong>"Aceptar"</strong></li>
+                                    <li>Posiciona los segmentadores alrededor de la tabla</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900 border-l-4 border-yellow-400 rounded">
+                            <p class="text-yellow-700 dark:text-yellow-300">
+                                <strong>Tip Profesional:</strong> Los segmentadores permiten filtrar datos de manera visual e intuitiva, 
+                                ideales para presentaciones ejecutivas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Paso 4: Formato y Personalización</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="grid lg:grid-cols-3 gap-4">
+                                <div class="bg-white dark:bg-gray-800 p-4 rounded border">
+                                    <h4 class="font-semibold text-ctp-green mb-2">Formato de Números</h4>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Moneda: $ 1,234.56</li>
+                                        <li>• Porcentaje: 15.5%</li>
+                                        <li>• Miles: 1,234</li>
+                                        <li>• Decimal: 1,234.50</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white dark:bg-gray-800 p-4 rounded border">
+                                    <h4 class="font-semibold text-ctp-green mb-2">Estilos de Tabla</h4>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Estilo claro/medio/oscuro</li>
+                                        <li>• Filas con bandas</li>
+                                        <li>• Columnas con bandas</li>
+                                        <li>• Bordes personalizados</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white dark:bg-gray-800 p-4 rounded border">
+                                    <h4 class="font-semibold text-ctp-green mb-2">Formato Condicional</h4>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Barras de datos</li>
+                                        <li>• Escalas de color</li>
+                                        <li>• Conjunto de iconos</li>
+                                        <li>• Reglas personalizadas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gráficos Section -->
+        <section id="graficos" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Gráficos Dinámicos</h2>
+                
+                <div class="space-y-8">
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Creación de Gráficos Dinámicos</h3>
+                        
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Método 1: Desde Tabla Dinámica</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-sm">
+                                    <li>Selecciona cualquier celda de la tabla dinámica</li>
+                                    <li>Ve a <strong>"Analizar" > "Gráfico dinámico"</strong></li>
+                                    <li>Selecciona el tipo de gráfico deseado</li>
+                                    <li>Haz clic en <strong>"Aceptar"</strong></li>
+                                    <li>El gráfico se actualizará automáticamente con la tabla</li>
+                                </ol>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Método 2: Gráfico Independiente</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-sm">
+                                    <li>Selecciona los datos originales</li>
+                                    <li>Ve a <strong>"Insertar" > "Gráfico dinámico"</strong></li>
+                                    <li>Configura la tabla dinámica base</li>
+                                    <li>El gráfico se crea automáticamente</li>
+                                    <li>Personaliza campos y formato</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Gráfico de Columnas -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Gráfico de Columnas - Ventas por Región</h4>
+                            <div class="chart-example mb-4">
+                                <div class="text-4xl text-ctp-green mb-2">📊</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Ventas por Región</p>
+                                <div class="mt-4 flex justify-around items-end h-24">
+                                    <div class="bg-ctp-green w-8 h-16 rounded-t"></div>
+                                    <div class="bg-ctp-green w-8 h-12 rounded-t"></div>
+                                    <div class="bg-ctp-green w-8 h-20 rounded-t"></div>
+                                    <div class="bg-ctp-green w-8 h-10 rounded-t"></div>
+                                    <div class="bg-ctp-green w-8 h-18 rounded-t"></div>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-1">
+                                <p><strong>Uso ideal:</strong> Comparar valores entre categorías</p>
+                                <p><strong>Configuración:</strong> Región en eje X, Ventas en eje Y</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico Circular -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Gráfico Circular - Participación por Categoría</h4>
+                            <div class="chart-example mb-4">
+                                <div class="text-4xl text-ctp-green mb-2">🥧</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Distribución por Categoría</p>
+                                <div class="mt-4 w-16 h-16 mx-auto bg-ctp-green rounded-full relative">
+                                    <div class="absolute top-0 right-0 w-8 h-8 bg-gray-300 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-1">
+                                <p><strong>Uso ideal:</strong> Mostrar proporciones del total</p>
+                                <p><strong>Configuración:</strong> Categoría como etiquetas, Ventas como valores</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico de Líneas -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Gráfico de Líneas - Tendencia Temporal</h4>
+                            <div class="chart-example mb-4">
+                                <div class="text-4xl text-ctp-green mb-2">📈</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Ventas por Mes</p>
+                                <div class="mt-4 h-16 flex items-end justify-between px-4">
+                                    <div class="w-1 h-8 bg-ctp-green"></div>
+                                    <div class="w-1 h-12 bg-ctp-green"></div>
+                                    <div class="w-1 h-6 bg-ctp-green"></div>
+                                    <div class="w-1 h-16 bg-ctp-green"></div>
+                                    <div class="w-1 h-10 bg-ctp-green"></div>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-1">
+                                <p><strong>Uso ideal:</strong> Mostrar tendencias en el tiempo</p>
+                                <p><strong>Configuración:</strong> Mes en eje X, Ventas en eje Y</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico Combinado -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Gráfico Combinado - Ventas y Cantidad</h4>
+                            <div class="chart-example mb-4">
+                                <div class="text-4xl text-ctp-green mb-2">📊📈</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Doble Eje Y</p>
+                                <div class="mt-4 flex justify-around items-end h-16">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-6 h-12 bg-ctp-green rounded-t"></div>
+                                        <div class="w-2 h-2 bg-red-500 rounded-full -mt-2"></div>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-6 h-8 bg-ctp-green rounded-t"></div>
+                                        <div class="w-2 h-2 bg-red-500 rounded-full -mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-sm space-y-1">
+                                <p><strong>Uso ideal:</strong> Comparar métricas con diferentes escalas</p>
+                                <p><strong>Configuración:</strong> Columnas para ventas, línea para cantidad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Personalización Avanzada de Gráficos</h3>
+                        
+                        <div class="grid lg:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Elementos del Gráfico</h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>✓ <strong>Título:</strong> Descriptivo y claro</li>
+                                    <li>✓ <strong>Leyenda:</strong> Posición y formato</li>
+                                    <li>✓ <strong>Ejes:</strong> Títulos y escalas</li>
+                                    <li>✓ <strong>Etiquetas:</strong> Valores y porcentajes</li>
+                                    <li>✓ <strong>Líneas de cuadrícula:</strong> Facilitar lectura</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Formato Visual</h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>🎨 <strong>Colores:</strong> Esquema corporativo</li>
+                                    <li>🎨 <strong>Fuentes:</strong> Consistencia tipográfica</li>
+                                    <li>🎨 <strong>Bordes:</strong> Grosor y estilo</li>
+                                    <li>🎨 <strong>Efectos:</strong> Sombras y 3D (usar con moderación)</li>
+                                    <li>🎨 <strong>Fondo:</strong> Transparente o complementario</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Interactividad</h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>🔧 <strong>Filtros:</strong> Conectados a segmentadores</li>
+                                    <li>🔧 <strong>Actualización:</strong> Automática con datos</li>
+                                    <li>🔧 <strong>Selección:</strong> Resaltar elementos</li>
+                                    <li>🔧 <strong>Animaciones:</strong> Transiciones suaves</li>
+                                    <li>🔧 <strong>Tooltips:</strong> Información adicional</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Creación de Dashboards Profesionales</h2>
+                
+                <div class="space-y-8">
+                    <!-- Principios de Dashboard -->
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Principios de Diseño</h3>
+                        
+                        <div class="grid lg:grid-cols-4 gap-4">
+                            <div class="text-center p-4 border border-ctp-green rounded-lg">
+                                <div class="text-2xl text-ctp-green mb-2">🎯</div>
+                                <h4 class="font-semibold mb-2">Propósito Claro</h4>
+                                <p class="text-sm">Define qué preguntas debe responder</p>
+                            </div>
+                            <div class="text-center p-4 border border-ctp-green rounded-lg">
+                                <div class="text-2xl text-ctp-green mb-2">👁️</div>
+                                <h4 class="font-semibold mb-2">Jerarquía Visual</h4>
+                                <p class="text-sm">Información más importante primero</p>
+                            </div>
+                            <div class="text-center p-4 border border-ctp-green rounded-lg">
+                                <div class="text-2xl text-ctp-green mb-2">⚡</div>
+                                <h4 class="font-semibold mb-2">Simplicidad</h4>
+                                <p class="text-sm">Evita sobrecarga de información</p>
+                            </div>
+                            <div class="text-center p-4 border border-ctp-green rounded-lg">
+                                <div class="text-2xl text-ctp-green mb-2">🔄</div>
+                                <h4 class="font-semibold mb-2">Interactividad</h4>
+                                <p class="text-sm">Permite explorar los datos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estructura del Dashboard -->
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Estructura del Dashboard de Ventas</h3>
+                        
+                        <!-- Mockup del Dashboard -->
+                        <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                            <!-- Header -->
+                            <div class="bg-ctp-green text-white p-4 rounded-lg mb-4">
+                                <h4 class="text-xl font-bold">Dashboard de Ventas - Q4 2024</h4>
+                                <p class="text-sm opacity-90">Actualizado: Diciembre 2024</p>
+                            </div>
+                            
+                            <!-- KPIs Row -->
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                                <div class="dashboard-metric">
+                                    <h5 class="text-sm font-semibold opacity-90">Ventas Total</h5>
+                                    <p class="text-2xl font-bold">$2.4M</p>
+                                    <p class="text-xs opacity-75">↗ +15.3%</p>
+                                </div>
+                                <div class="dashboard-metric">
+                                    <h5 class="text-sm font-semibold opacity-90">Unidades</h5>
+                                    <p class="text-2xl font-bold">8,542</p>
+                                    <p class="text-xs opacity-75">↗ +8.7%</p>
+                                </div>
+                                <div class="dashboard-metric">
+                                    <h5 class="text-sm font-semibold opacity-90">Ticket Promedio</h5>
+                                    <p class="text-2xl font-bold">$281</p>
+                                    <p class="text-xs opacity-75">↗ +6.1%</p>
+                                </div>
+                                <div class="dashboard-metric">
+                                    <h5 class="text-sm font-semibold opacity-90">Margen</h5>
+                                    <p class="text-2xl font-bold">28.5%</p>
+                                    <p class="text-xs opacity-75">↘ -1.2%</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Charts Row -->
+                            <div class="grid lg:grid-cols-2 gap-6">
+                                <div class="chart-example">
+                                    <h5 class="font-semibold mb-2">Ventas por Región</h5>
+                                    <div class="text-4xl text-ctp-green">📊</div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Gráfico de Columnas</p>
+                                </div>
+                                <div class="chart-example">
+                                    <h5 class="font-semibold mb-2">Tendencia Mensual</h5>
+                                    <div class="text-4xl text-ctp-green">📈</div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Gráfico de Líneas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paso a Paso -->
+                    <div class="space-y-6">
+                        <div class="step-card p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Paso 1: Preparar las Métricas (KPIs)</h4>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Métrica</th><th>Valor Actual</th><th>Valor Anterior</th><th>Diferencia</th><th>% Cambio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Ventas Total</td><td>2,400,000</td><td>2,080,000</td><td>320,000</td><td>15.3%</td></tr>
+                                        <tr><td>Unidades Vendidas</td><td>8,542</td><td>7,856</td><td>686</td><td>8.7%</td></tr>
+                                        <tr><td>Ticket Promedio</td><td>281</td><td>265</td><td>16</td><td>6.1%</td></tr>
+                                        <tr><td>Margen (%)</td><td>28.5%</td><td>28.9%</td><td>-0.4%</td><td>-1.2%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="mt-4 text-sm space-y-2">
+                                <p><strong>Fórmula % Cambio:</strong> =(B2-C2)/C2*100</p>
+                                <p><strong>Formato condicional:</strong> Verde para positivo, rojo para negativo</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Paso 2: Crear Gráficos de Soporte</h4>
+                            
+                            <div class="grid lg:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="font-semibold mb-3">Gráfico 1: Ventas por Región</h5>
+                                    <ul class="text-sm space-y-2">
+                                        <li>• <strong>Tipo:</strong> Columnas agrupadas</li>
+                                        <li>• <strong>Datos:</strong> Tabla dinámica Región vs Mes</li>
+                                        <li>• <strong>Formato:</strong> Colores corporativos</li>
+                                        <li>• <strong>Tamaño:</strong> 400x300 px</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-3">Gráfico 2: Tendencia Temporal</h5>
+                                    <ul class="text-sm space-y-2">
+                                        <li>• <strong>Tipo:</strong> Líneas con marcadores</li>
+                                        <li>• <strong>Datos:</strong> Ventas mensuales últimos 12 meses</li>
+                                        <li>• <strong>Formato:</strong> Línea de tendencia</li>
+                                        <li>• <strong>Tamaño:</strong> 400x300 px</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-card p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Paso 3: Ensamblar el Dashboard</h4>
+                            
+                            <ol class="list-decimal list-inside space-y-3 text-sm">
+                                <li>
+                                    <strong>Crear hoja nueva:</strong> Nombrar "Dashboard"
+                                </li>
+                                <li>
+                                    <strong>Diseñar header:</strong> Combinar celdas A1:H3, agregar título y fecha
+                                </li>
+                                <li>
+                                    <strong>Posicionar KPIs:</strong> Celdas A5:D8, formato de cajas
+                                </li>
+                                <li>
+                                    <strong>Insertar gráficos:</strong> Copiar y pegar como imagen vinculada
+                                </li>
+                                <li>
+                                    <strong>Agregar filtros:</strong> Segmentadores en el lateral derecho
+                                </li>
+                                <li>
+                                    <strong>Configurar actualización:</strong> Vínculos a datos fuente
+                                </li>
+                            </ol>
+                            
+                            <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900 border-l-4 border-blue-400 rounded">
+                                <p class="text-blue-700 dark:text-blue-300">
+                                    <strong>Tip:</strong> Usa la función "Pegar especial > Pegar vínculo" para que los gráficos 
+                                    se actualicen automáticamente cuando cambien los datos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step-card p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-ctp-green">Paso 4: Automatización y Mantenimiento</h4>
+                            
+                            <div class="grid lg:grid-cols-2 gap-6">
+                                <div>
+                                    <h5 class="font-semibold mb-3">Actualización Automática</h5>
+                                    <ul class="text-sm space-y-2">
+                                        <li>• Configurar conexiones de datos externos</li>
+                                        <li>• Programar actualización al abrir archivo</li>
+                                        <li>• Usar fórmulas dinámicas (INDICE, COINCIDIR)</li>
+                                        <li>• Implementar rangos dinámicos nombrados</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-3">Validación y Testing</h5>
+                                    <ul class="text-sm space-y-2">
+                                        <li>• Verificar cálculos con datos de prueba</li>
+                                        <li>• Probar filtros y segmentadores</li>
+                                        <li>• Validar formato en diferentes pantallas</li>
+                                        <li>• Documentar proceso de actualización</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Avanzados Section -->
+        <section id="casos-avanzados" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Casos Avanzados y Ejercicios</h2>
+                
+                <div class="space-y-8">
+                    <!-- Caso 1: Dashboard Ejecutivo -->
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Caso 1: Dashboard Ejecutivo Multi-Regional</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-ctp-green mb-3">Escenario:</h4>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4">
+                                Una empresa multinacional necesita un dashboard que muestre el desempeño de ventas 
+                                en 5 regiones, con capacidad de drill-down por país, categoría de producto y vendedor.
+                            </p>
+                        </div>
+
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Datos Base (15,000 registros):</h4>
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr><th>Campo</th><th>Ejemplo</th><th>Tipo</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Fecha</td><td>2024-01-15</td><td>Fecha</td></tr>
+                                        <tr><td>Región</td><td>América del Norte</td><td>Texto</td></tr>
+                                        <tr><td>País</td><td>Estados Unidos</td><td>Texto</td></tr>
+                                        <tr><td>Vendedor</td><td>John Smith</td><td>Texto</td></tr>
+                                        <tr><td>Categoría</td><td>Laptops</td><td>Texto</td></tr>
+                                        <tr><td>Producto</td><td>Dell XPS 13</td><td>Texto</td></tr>
+                                        <tr><td>Cantidad</td><td>3</td><td>Número</td></tr>
+                                        <tr><td>Precio Unitario</td><td>1,299</td><td>Moneda</td></tr>
+                                        <tr><td>Costo</td><td>899</td><td>Moneda</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Métricas Requeridas:</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li>• <strong>Ingresos Totales:</strong> Cantidad × Precio Unitario</li>
+                                    <li>• <strong>Margen Bruto:</strong> (Ingresos - Costos) / Ingresos</li>
+                                    <li>• <strong>Unidades Vendidas:</strong> Suma de cantidades</li>
+                                    <li>• <strong>Precio Promedio:</strong> Ingresos / Unidades</li>
+                                    <li>• <strong>Top 10 Productos:</strong> Por ingresos</li>
+                                    <li>• <strong>Crecimiento YoY:</strong> vs año anterior</li>
+                                    <li>• <strong>Cuota de Mercado:</strong> Por región</li>
+                                    <li>• <strong>Tendencia Mensual:</strong> Últimos 24 meses</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-semibold text-ctp-green mb-3">Solución Paso a Paso:</h4>
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2">1. Preparación de Datos</h5>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Crear columna calculada: Ingresos = Cantidad × Precio Unitario</li>
+                                        <li>• Crear columna calculada: Margen = Ingresos - (Cantidad × Costo)</li>
+                                        <li>• Agregar columna de fecha: Año, Mes, Trimestre</li>
+                                        <li>• Validar integridad de datos y manejar valores nulos</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2">2. Tabla Dinámica Principal</h5>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Filas: Región > País (jerarquía expandible)</li>
+                                        <li>• Columnas: Año > Trimestre</li>
+                                        <li>• Valores: Suma de Ingresos, Suma de Margen, Cuenta de Productos</li>
+                                        <li>• Filtros: Categoría, Vendedor, Rango de fechas</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2">3. Gráficos Dinámicos</h5>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Mapa de calor: Ingresos por región y trimestre</li>
+                                        <li>• Gráfico de cascada: Contribución por región al total</li>
+                                        <li>• Línea de tiempo: Tendencia mensual de ingresos</li>
+                                        <li>• Top 10: Productos más vendidos (gráfico de barras)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caso 2: Análisis de Rentabilidad -->
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Caso 2: Análisis de Rentabilidad por Cliente</h3>
+                        
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Objetivo:</h4>
+                                <p class="text-sm mb-4">
+                                    Identificar los clientes más rentables y aquellos que generan pérdidas, 
+                                    para enfocar estrategias de retención y optimización.
+                                </p>
+                                
+                                <h4 class="font-semibold text-ctp-green mb-3">Métricas Clave:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• <strong>CLV:</strong> Customer Lifetime Value</li>
+                                    <li>• <strong>CAC:</strong> Customer Acquisition Cost</li>
+                                    <li>• <strong>Ratio CLV/CAC:</strong> Rentabilidad relativa</li>
+                                    <li>• <strong>Frecuencia de compra:</strong> Transacciones por año</li>
+                                    <li>• <strong>Ticket promedio:</strong> Valor promedio por transacción</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-ctp-green mb-3">Tabla Dinámica de Análisis:</h4>
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr><th>Cliente</th><th>Ingresos</th><th>Frecuencia</th><th>CLV</th><th>Categoría</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Empresa A</td><td>$125,000</td><td>24</td><td>$500,000</td><td>Oro</td></tr>
+                                        <tr><td>Empresa B</td><td>$78,000</td><td>18</td><td>$312,000</td><td>Plata</td></tr>
+                                        <tr><td>Empresa C</td><td>$45,000</td><td>12</td><td>$180,000</td><td>Bronce</td></tr>
+                                        <tr><td>Empresa D</td><td>$12,000</td><td>6</td><td>$48,000</td><td>Básico</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-semibold text-ctp-green mb-3">Fórmulas Avanzadas:</h4>
+                            <div class="grid lg:grid-cols-2 gap-4">
+                                <div class="bg-white dark:bg-gray-800 p-4 rounded border-l-4 border-ctp-green">
+                                    <p class="font-semibold mb-2">CLV (Valor de Vida del Cliente):</p>
+                                    <p class="text-sm font-mono">= (Ingresos Anuales × Margen %) × Años Esperados</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-800 p-4 rounded border-l-4 border-ctp-green">
+                                    <p class="font-semibold mb-2">Categorización por CLV:</p>
+                                    <p class="text-sm font-mono">= SI(CLV>400000,"Oro",SI(CLV>200000,"Plata","Bronce"))</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio Práctico -->
+                    <div class="step-card p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Ejercicio Práctico: Dashboard de Inventario</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-ctp-green mb-3">Desafío:</h4>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Crear un dashboard de control de inventario que muestre stock actual, movimientos, 
+                                punto de reorden y pronóstico de demanda para 200 productos en 5 almacenes.
+                            </p>
+                        </div>
+
+                        <div class="grid lg:grid-cols-3 gap-6">
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-3">Datos Requeridos:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Stock actual por producto/almacén</li>
+                                    <li>• Entradas y salidas diarias</li>
+                                    <li>• Punto de reorden configurado</li>
+                                    <li>• Tiempo de entrega proveedores</li>
+                                    <li>• Histórico de ventas (12 meses)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-3">Indicadores Clave:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Productos en punto de reorden</li>
+                                    <li>• Stock agotado (emergencia)</li>
+                                    <li>• Sobre-stock (>6 meses demanda)</li>
+                                    <li>• Rotación de inventario</li>
+                                    <li>• Valor total del inventario</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-3">Visualizaciones:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Mapa de calor: Stock por almacén</li>
+                                    <li>• Alertas: Productos críticos</li>
+                                    <li>• Tendencia: Consumo vs reposición</li>
+                                    <li>• Ranking: Top productos por rotación</li>
+                                    <li>• Pronóstico: Demanda futura</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900 border-l-4 border-yellow-400 rounded">
+                            <h4 class="font-semibold text-yellow-700 dark:text-yellow-300 mb-2">Entregables del Ejercicio:</h4>
+                            <ol class="list-decimal list-inside text-sm text-yellow-700 dark:text-yellow-300">
+                                <li>Dashboard principal con KPIs de inventario</li>
+                                <li>Tabla dinámica de movimientos por producto/almacén</li>
+                                <li>Gráficos de tendencias y alertas visuales</li>
+                                <li>Sistema de filtros por categoría/almacén/estado</li>
+                                <li>Documentación del proceso de actualización</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ctp-black text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-ctp-green mb-2">INSTRUCTOR: GUNAR CASTRO IÑIGO - CTP 2025</h3>
+                    <p class="text-lg italic text-gray-300">"Los datos son el nuevo petróleo, pero las tablas dinámicas son la refinería"</p>
+                </div>
+                <div class="border-t border-gray-700 pt-4">
+                    <p class="text-sm text-gray-400">© 2025 Centro Tecnológico Privado - Dominando Excel Avanzado</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('section-hidden');
+            }
+        }
+
+        // Add click events to nav buttons
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-ctp-green');
+                });
+                // Add active class to clicked button
+                this.classList.add('bg-ctp-green');
+            });
+        });
+
+        // Set default section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('inicio');
+            // Set first nav button as active
+            document.querySelector('.nav-btn').classList.add('bg-ctp-green');
+        });
+    </script>
+</body>
+</html>
